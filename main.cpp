@@ -2,6 +2,7 @@
 #include "character/character_display.h"
 #include "character/character.h"
 #include "character/character_creation.h"
+#include "combat/combat.h"
 #include <print>
 #include <optional>
 
