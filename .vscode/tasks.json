@@ -5,15 +5,22 @@
             "label": "Build Debug",
             "type": "process",
             "command": "/usr/bin/make",
-            "args": ["debug"],
+            "args": [
+                "debug"
+            ],
             "problemMatcher": "$gcc",
-            "group": { "kind": "build", "isDefault": true }
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
         },
         {
             "label": "Build Release",
             "type": "process",
             "command": "/usr/bin/make",
-            "args": ["release"],
+            "args": [
+                "release"
+            ],
             "problemMatcher": "$gcc",
             "group": "build"
         },
@@ -21,8 +28,21 @@
             "label": "Clean Project",
             "type": "process",
             "command": "/usr/bin/make",
-            "args": ["clean"],
+            "args": [
+                "clean"
+            ],
             "problemMatcher": []
+        },
+        {
+            "label": "Build Character Preview",
+            "type": "process",
+            "command": "/usr/bin/make",
+            "args": ["preview"],
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
         }
     ]
 }

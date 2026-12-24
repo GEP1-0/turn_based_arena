@@ -13,7 +13,8 @@ namespace Combat
             return static_cast<bool>(Random::get(0, 1));
         }
 
-        bool whichPlayerRound(int round, auto actionAllowance)
+        bool whichPlayerRound(int round, bool canActFirstPlayer,
+                                         bool canActPlayerSecondPlayer)
         {
             
         }
@@ -34,17 +35,25 @@ namespace Combat
         Character::Player& secondPlayer{ playerOneStarts ? play2 : play1 };
         std::println("{} goes second", secondPlayer.name);
 
+        bool whichPlayerGoes{true};
+
         for (int round{1}; !(firstPlayer.isDefeated) && 
                            !(secondPlayer.isDefeated); round++)
         {
-            bool whichPlayerGoes{whichPlayerRound(round,
-                 firstPlayer.attributes.baseActionAllowance)};
-
             switch (whichPlayerGoes)
             {
-            case true:   startRound(firstPlayer);
-            case false:  startRound(secondPlayer);
+            case true:
+                startRound(firstPlayer);
+                break;
+
+            case false:
+                startRound(secondPlayer);
+                break;
             }
+
+            whichPlayerGoes = whichPlayerRound(round,
+                              firstPlayer.attributes.actionStatus.canAct, 
+                              secondPlayer.attributes.actionStatus.canAct);
         }
     }
 }

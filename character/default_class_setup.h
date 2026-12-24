@@ -42,7 +42,7 @@ namespace DefaultClassSetup
         inline constexpr Character::CombatAttributes wretch
         {
             .effects{{0}, {0}, {std::nullopt}},
-            .actionStatus{{2}},
+            .actionStatus{.baseActionAllowance{2}},
             .baseAttack{100},
             .baseArmor{20},
         };

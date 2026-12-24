@@ -87,6 +87,13 @@ namespace CharacterDisplay
 
         std::println("Base Attack: {}", player.attributes.baseAttack);
         std::println("Base Armor:  {}", player.attributes.baseArmor);
+        std::println("Base Actions per Round: {}",
+            player.attributes.actionStatus.baseActionAllowance);
+
+        std::println("\n--- Status ---");
+
+        std::println("Can Act:  {}", player.attributes.actionStatus.canAct);
+        std::println("Defeated: {}", player.isDefeated);
 
         std::println("\n--- Effects ---");
 

@@ -14,7 +14,7 @@ namespace Character
         Vagabond,
     };
 
-    enum class Rank
+    enum class Ranks
     {
         E,
         D,
@@ -65,13 +65,19 @@ namespace Character
         int baseArmor{};
     };
 
+    struct RankStatus
+    {
+        Ranks rank{Ranks::E};
+        int xp{};
+    };
+
     struct Player
     {
         std::string name{};
         CombatAttributes attributes{};
         Stats stats{};
         CharacterClass characterClass{CharacterClass::Wretch};
-        Rank rank{Rank::E};
+        RankStatus rankStatus{}; 
         bool isDefeated{false};
     };
 }

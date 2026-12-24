@@ -2,6 +2,19 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Character Preview",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Build Character Preview",
+            "program": "${workspaceFolder}/build/debug/character_preview",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                { "text": "-enable-pretty-printing", "ignoreFailures": true }
+            ]
+        },
+        {
             "name": "Debug Sambubu Arena",
             "type": "cppdbg",
             "request": "launch",
