@@ -1,0 +1,5 @@
+/build/
+/test
+/test_release
+/.vscode/.browse.VC.db*
+/backups/test
