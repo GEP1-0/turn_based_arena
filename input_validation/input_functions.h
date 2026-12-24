@@ -3,6 +3,7 @@
 
 #include "input_validation.h"
 #include <iostream>
+#include <string>
 #include <print>
 #include <cstdio>
 

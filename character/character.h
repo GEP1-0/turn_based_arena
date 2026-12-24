@@ -2,6 +2,7 @@
 #define CHARACTER_H
 
 #include <string>
+#include <optional>
 
 namespace Character
 {
@@ -38,7 +39,6 @@ namespace Character
 
     enum class StatusAilment
     {
-        None,
         Poison,
         Frost,
         Bleed,
@@ -48,7 +48,7 @@ namespace Character
     {
         double buffValue{};
         double debuffValue{};
-        StatusAilment ailment{StatusAilment::None};
+        std::optional<StatusAilment> ailment{};
     };
 
     struct CombatAttributes

@@ -9,12 +9,13 @@ void playerVsPlayer() // Player against another player
 {
     Character::Player player1{};
     CharacterCreation::initializeCharacter(player1);
-
     CharacterDisplay::printPlayer(player1);
 
     Character::Player player2{};
     CharacterCreation::initializeCharacter(player2);
     CharacterDisplay::printPlayer(player2);
+
+    //
 }
 
 void playerVsComputer() // Player against the computer

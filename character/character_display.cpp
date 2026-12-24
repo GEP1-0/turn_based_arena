@@ -41,13 +41,15 @@ namespace CharacterDisplay
         }
 
         constexpr std::string_view getAilmentName(
-            Character::StatusAilment ailment)
+            std::optional<Character::StatusAilment> ailment)
         {
+            if (!ailment)
+                return "None";
+
             using enum Character::StatusAilment;
 
-            switch (ailment)
+            switch (*ailment)
             {
-            case None:   return "None";
             case Poison: return "Poison";
             case Frost:  return "Frost";
             case Bleed:  return "Bleed";
