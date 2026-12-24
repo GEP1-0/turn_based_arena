@@ -2,6 +2,7 @@
 #define DEFAULT_CLASS_SETUP_H
 
 #include "character/character.h"
+#include <optional>
 
 namespace DefaultClassSetup
 {
@@ -40,24 +41,32 @@ namespace DefaultClassSetup
     {
         inline constexpr Character::CombatAttributes wretch
         {
+            .effects{{0}, {0}, {std::nullopt}},
+            .actionStatus{{2}},
             .baseAttack{100},
             .baseArmor{20},
         };
 
         inline constexpr Character::CombatAttributes bandit
         {
+            .effects{{0}, {0}, {std::nullopt}},
+            .actionStatus{{2}},
             .baseAttack{125},
             .baseArmor{10},
         };
 
         inline constexpr Character::CombatAttributes prisoner
         {
+            .effects{{0}, {0}, {std::nullopt}},
+            .actionStatus{{2}},
             .baseAttack{95},
             .baseArmor{15},
         };
 
         inline constexpr Character::CombatAttributes vagabond
         {
+            .effects{{0}, {0}, {std::nullopt}},
+            .actionStatus{{2}},
             .baseAttack{80},
             .baseArmor{30},
         };

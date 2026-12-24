@@ -51,9 +51,16 @@ namespace Character
         std::optional<StatusAilment> ailment{};
     };
 
+    struct ActionStatus
+    {
+        int baseActionAllowance{};
+        bool canAct{true};
+    };
+
     struct CombatAttributes
     {
         Effects effects{};
+        ActionStatus actionStatus{};
         int baseAttack{};
         int baseArmor{};
     };
@@ -61,10 +68,11 @@ namespace Character
     struct Player
     {
         std::string name{};
-        Stats stats{};
         CombatAttributes attributes{};
+        Stats stats{};
         CharacterClass characterClass{CharacterClass::Wretch};
         Rank rank{Rank::E};
+        bool isDefeated{false};
     };
 }
 

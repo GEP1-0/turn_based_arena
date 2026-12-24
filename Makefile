@@ -1,7 +1,7 @@
 CXX := /usr/bin/g++
 CXXFLAGS := -std=c++26 -I. -Iinput_validation -pedantic-errors -Wall -Wextra \
             -Weffc++ -Wconversion -Wsign-conversion -Werror -Wshadow
-SOURCES := $(wildcard *.cpp random/*.cpp input_validation/*.cpp character/*.cpp)
+SOURCES := $(wildcard *.cpp random/*.cpp input_validation/*.cpp character/*.cpp combat/*.cpp)
 
 .PHONY: debug release clean  
 
