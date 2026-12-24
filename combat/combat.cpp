@@ -13,10 +13,15 @@ namespace Combat
             return static_cast<bool>(Random::get(0, 1));
         }
 
-        bool whichPlayerRound(int round, bool canActFirstPlayer,
-                                         bool canActPlayerSecondPlayer)
+        constexpr std::optional<bool> whichPlayerRound(int round,
+                                                    bool canActFirstPlayer,
+                                                    bool canActSecondPlayer)
         {
-            
+            if (!canActFirstPlayer && !canActSecondPlayer)
+                return std::nullopt;
+
+            return (round & 1) ? canActFirstPlayer
+                            : !canActSecondPlayer;
         }
 
         void startRound(Character::Player& player)
@@ -35,12 +40,12 @@ namespace Combat
         Character::Player& secondPlayer{ playerOneStarts ? play2 : play1 };
         std::println("{} goes second", secondPlayer.name);
 
-        bool whichPlayerGoes{true};
+        std::optional<bool> whichPlayerGoes{true};
 
         for (int round{1}; !(firstPlayer.isDefeated) && 
-                           !(secondPlayer.isDefeated); round++)
+                           !(secondPlayer.isDefeated);)
         {
-            switch (whichPlayerGoes)
+            switch (*whichPlayerGoes)
             {
             case true:
                 startRound(firstPlayer);
@@ -51,9 +56,19 @@ namespace Combat
                 break;
             }
 
+            ++round;
+
             whichPlayerGoes = whichPlayerRound(round,
                               firstPlayer.attributes.actionStatus.canAct, 
                               secondPlayer.attributes.actionStatus.canAct);
+
+            if(!whichPlayerGoes.has_value())
+            {
+                std::println("\n=======GAME OVER=======");
+                std::println("\nMATCH RESULT: Draw");
+
+                return;
+            }
         }
     }
 }

@@ -17,7 +17,7 @@ namespace CharacterCreation
             std::println("B. Bandit");
             std::println("C. Prisoner");
             std::println("D. Vagabond");
-            std::print("Enter a letter (A-D) to choose your character: ");
+            std::print("\nEnter a letter (A-D) to choose your character: ");
 
             using enum Character::CharacterClass;
 
