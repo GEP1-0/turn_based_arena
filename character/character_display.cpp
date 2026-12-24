@@ -23,9 +23,9 @@ namespace CharacterDisplay
             return "Unknown";
         }
 
-        constexpr std::string_view getRankName(Character::Rank rank)
+        constexpr std::string_view getRankName(Character::Ranks rank)
         {
-            using enum Character::Rank;
+            using enum Character::Ranks;
 
             switch (rank)
             {
@@ -67,7 +67,11 @@ namespace CharacterDisplay
 
         std::println("Name:  {}", player.name);
         std::println("Class: {}", getClassName(player.characterClass));
-        std::println("Rank:  {}", getRankName(player.rank));
+
+        std::println("\n--- Rank Status ---");
+
+        std::println("Rank:  {}", getRankName(player.rankStatus.rank));
+        std::println("XP:  {}", player.rankStatus.xp);
 
         std::println("\n--- Resources ---");
 
