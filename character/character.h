@@ -80,6 +80,15 @@ namespace Character
         RankStatus rankStatus{}; 
         bool isDefeated{false};
     };
+
+    class AccessPlayer
+    {
+    public:
+
+    private:
+
+        Player player{};
+    };
 }
 
 #endif
