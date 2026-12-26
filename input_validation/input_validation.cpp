@@ -2,19 +2,7 @@
 #include <iostream>
 #include <limits>
 #include <cstdlib>
-//#include <cstdio>
-//#include <cassert>
 
-    // I recommend to use this function with a while loop
-    // Also include these:
-    /*
-        #include <iostream>
-        #include <print> can be removed if you remove the console output messages
-        #include <limits>
-        #include <cstdlib>
-        #include <cstdio>
-    */
-   
 namespace InputValidation
 {
     void discardLine()
